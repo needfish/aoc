@@ -10,9 +10,8 @@
       (var seen nil)
       (for [idx mod (length line) period &until (not ok)]
         (let [char (string.sub line idx idx)]
-          (when (and (not= char :?) seen (not= seen char))
-            (set ok false))
           (when (not= char :?)
+            (set ok (and ok (or (not seen) (= seen char))))
             (set seen char)))))
     (when ok (set answer period)))
   answer)
