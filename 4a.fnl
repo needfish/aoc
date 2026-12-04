@@ -8,8 +8,8 @@
     (var ok true)
     (for [mod 1 period &until (not ok)]
       (var seen nil)
-      (for [c mod (length line) period &until (not ok)]
-        (let [char (string.sub line c c)]
+      (for [position mod (length line) period &until (not ok)]
+        (let [char (string.sub line position position)]
           (when (and (not= char :?) seen (not= seen char))
             (set ok false))
           (when (not= char :?)
