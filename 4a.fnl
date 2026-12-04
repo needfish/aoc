@@ -21,7 +21,7 @@
 (local line-do (io.lines "./4a.txt"))
 (print "total of min-inputs:" (accumulate [total 0
                     line line-do
-                    :until (not line)]
+                    &until (not line)]
           (+ total (or (min-input line) 0))))
 
 ;; part 2
