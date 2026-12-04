@@ -27,5 +27,5 @@
 ;; part 2
 (local joined-string
   (with-open [file (io.open "./4a.txt")]
-    (table.concat (icollect [line (string.gmatch (file:read :a) "([^\n]+)")] line))))
+    (table.concat (icollect [line (file:lines)] line))))
 (print :joined (min-input joined-string))
